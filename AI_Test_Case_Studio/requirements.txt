@@ -1,0 +1,31 @@
+streamlit>=1.35
+anthropic>=0.34
+openai>=1.40
+google-genai>=0.3
+python-docx>=1.1
+pdfplumber>=0.11
+openpyxl>=3.1
+pandas>=2.0
+tabulate>=0.9
+bcrypt>=4.0
+psycopg2-binary>=2.9
+requests>=2.31
+beautifulsoup4>=4.12
+psutil>=5.9
+playwright>=1.40
+locust>=2.20
+Appium-Python-Client>=3.1
+jsonschema>=4.0
+PyYAML>=6.0
+# After installing requirements, also run once: playwright install
+# (Automation Testing's Web Application tab can execute against Chromium, Firefox, or WebKit, and
+# can also record a script by launching a real browser window (playwright codegen) - all need their
+# browser binaries, which pip alone doesn't install; the no-argument form installs all three. On
+# Linux you may also need: playwright install-deps. Recording, and "Headed" execution mode, both
+# need a real display on whichever machine runs Scout - they work when you run Scout on your own
+# desktop, not on a headless server deployment.)
+# locust powers the "Locust (industry-standard)" engine option in Performance Testing - no extra
+# install step needed beyond this file, Scout runs it headlessly via the CLI in a subprocess.
+# Appium-Python-Client powers Automation Testing's Mobile Applications tab - it talks directly to
+# your BrowserStack/LambdaTest device cloud over the network, no local emulator or Appium server
+# needed.

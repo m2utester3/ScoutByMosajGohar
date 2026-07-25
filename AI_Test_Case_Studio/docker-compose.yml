@@ -1,0 +1,49 @@
+# Local test harness: Scout + a real Postgres container, so you can exercise the Postgres code
+# path (db_backend.py) end-to-end BEFORE pointing anything at real RDS in AWS.
+#
+# This matters because the Postgres path in this codebase was written and syntax-checked in a
+# sandbox with no network access to a live Postgres server - it has NOT been run against a real
+# one yet. Run this compose file and click through registration, login, admin approval, and a few
+# admin-panel actions before trusting it against production RDS.
+#
+# Usage:
+#   docker compose up --build
+#   open http://localhost:8501
+#   docker compose down -v   # -v also drops the local postgres data volume, for a clean re-test
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: scout
+      POSTGRES_PASSWORD: scout_local_dev_only
+      POSTGRES_DB: scout
+    ports:
+      - "5432:5432"   # exposed only so you can psql in and inspect tables while testing
+    volumes:
+      - scout_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scout -d scout"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  scout:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      DATABASE_URL: "postgresql://scout:scout_local_dev_only@db:5432/scout"
+      # Add your own AI provider key(s) here for a full local test, or leave blank and set them
+      # later from inside the app's Settings page (BYOK) once you're logged in as Admin.
+      # ANTHROPIC_API_KEY: ""
+      # OPENAI_API_KEY: ""
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  scout_pg_data:
